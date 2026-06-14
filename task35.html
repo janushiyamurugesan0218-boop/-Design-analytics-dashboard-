@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Analytics Dashboard</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI, sans-serif;
+}
+
+body{
+    background:#f5f7fb;
+}
+
+.container{
+    display:flex;
+    min-height:100vh;
+}
+
+/* Sidebar */
+.sidebar{
+    width:250px;
+    background:#111827;
+    color:white;
+    padding:20px;
+}
+
+.sidebar h2{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.sidebar ul{
+    list-style:none;
+}
+
+.sidebar li{
+    padding:15px;
+    margin-bottom:10px;
+    background:#1f2937;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.sidebar li:hover{
+    background:#374151;
+}
+
+/* Main */
+.main{
+    flex:1;
+    padding:20px;
+}
+
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:25px;
+}
+
+.btn{
+    background:#2563eb;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+/* Cards */
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+.card h3{
+    color:#555;
+}
+
+.card p{
+    font-size:28px;
+    font-weight:bold;
+    margin-top:10px;
+}
+
+/* Analytics Section */
+.analytics{
+    margin-top:30px;
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:20px;
+}
+
+.chart-box,
+.activity-box{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+.bar-chart{
+    display:flex;
+    align-items:flex-end;
+    justify-content:space-around;
+    height:250px;
+    margin-top:20px;
+}
+
+.bar{
+    width:50px;
+    background:#2563eb;
+    border-radius:5px 5px 0 0;
+}
+
+.activity-box ul{
+    list-style:none;
+}
+
+.activity-box li{
+    padding:12px 0;
+    border-bottom:1px solid #ddd;
+}
+
+@media(max-width:768px){
+    .container{
+        flex-direction:column;
+    }
+
+    .sidebar{
+        width:100%;
+    }
+
+    .analytics{
+        grid-template-columns:1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2>📊 AnalyticsPro</h2>
+
+        <ul>
+            <li>Dashboard</li>
+            <li>Reports</li>
+            <li>Users</li>
+            <li>Revenue</li>
+            <li>Traffic</li>
+            <li>Settings</li>
+        </ul>
+    </div>
+
+    <!-- Main -->
+    <div class="main">
+
+        <div class="header">
+            <h1>Analytics Dashboard</h1>
+            <button class="btn" onclick="refreshData()">Refresh Data</button>
+        </div>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>Total Users</h3>
+                <p id="users">12,540</p>
+            </div>
+
+            <div class="card">
+                <h3>Revenue</h3>
+                <p>₹4.8L</p>
+            </div>
+
+            <div class="card">
+                <h3>Page Views</h3>
+                <p>89K</p>
+            </div>
+
+            <div class="card">
+                <h3>Conversion Rate</h3>
+                <p>6.5%</p>
+            </div>
+
+        </div>
+
+        <div class="analytics">
+
+            <div class="chart-box">
+                <h2>Monthly Traffic</h2>
+
+                <div class="bar-chart">
+                    <div class="bar" style="height:100px"></div>
+                    <div class="bar" style="height:150px"></div>
+                    <div class="bar" style="height:120px"></div>
+                    <div class="bar" style="height:200px"></div>
+                    <div class="bar" style="height:180px"></div>
+                    <div class="bar" style="height:230px"></div>
+                </div>
+            </div>
+
+            <div class="activity-box">
+                <h2>Recent Activity</h2>
+                <ul>
+                    <li>✅ New user registered</li>
+                    <li>📈 Revenue increased by 12%</li>
+                    <li>🚀 New campaign launched</li>
+                    <li>💰 Payment received</li>
+                    <li>📊 Weekly report generated</li>
+                </ul>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+function refreshData(){
+
+    let randomUsers =
+    Math.floor(Math.random() * 5000) + 10000;
+
+    document.getElementById("users").innerText =
+    randomUsers.toLocaleString();
+
+    alert("Dashboard Data Refreshed!");
+}
+</script>
+
+</body>
+</html>
